@@ -66,7 +66,7 @@ _io_bazel_rules_go_grpc_forwarder = repository_rule(
     implementation = _io_bazel_rules_go_grpc_forwarder_impl,
     attrs = {
         "go_grpc_label": attr.string(),
-    }
+    },
 )
 
 def _rules_registry_impl(module_ctx):
@@ -102,7 +102,7 @@ _register = tag_class(
     doc = "Registers a .bzl file defining a rule that googleapis can load.",
     attrs = {
         "name": attr.string(
-            doc = "The name of the rule."
+            doc = "The name of the rule.",
         ),
         "file": attr.label(
             doc = "The label of the .bzl file defining the rule.",
