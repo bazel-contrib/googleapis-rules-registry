@@ -90,7 +90,7 @@ def _rules_registry_impl(module_ctx):
     go_grpc_label = ""
     go_proto_library_file = rules.get("go_proto_library")
     if go_proto_library_file:
-        go_grpc_label = "@@{}//proto:go_grpc".format(Label(go_proto_library_file).workspace_name)
+        go_grpc_label = "@@{}//proto:go_grpc".format(Label(go_proto_library_file).repo_name)
     _io_bazel_rules_go_grpc_forwarder(
         name = "io_bazel_rules_go",
         go_grpc_label = go_grpc_label,
