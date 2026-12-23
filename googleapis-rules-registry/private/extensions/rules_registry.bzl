@@ -66,7 +66,7 @@ _io_bazel_rules_go_grpc_forwarder = repository_rule(
     implementation = _io_bazel_rules_go_grpc_forwarder_impl,
     attrs = {
         "go_grpc_label": attr.string(),
-    }
+    },
 )
 
 def _rules_registry_impl(module_ctx):
@@ -90,7 +90,7 @@ def _rules_registry_impl(module_ctx):
     go_grpc_label = ""
     go_proto_library_file = rules.get("go_proto_library")
     if go_proto_library_file:
-        go_grpc_label = "@@{}//proto:go_grpc".format(Label(go_proto_library_file).workspace_name)
+        go_grpc_label = "@@{}//proto:go_grpc".format(Label(go_proto_library_file).repo_name)
     _io_bazel_rules_go_grpc_forwarder(
         name = "io_bazel_rules_go",
         go_grpc_label = go_grpc_label,
@@ -102,7 +102,7 @@ _register = tag_class(
     doc = "Registers a .bzl file defining a rule that googleapis can load.",
     attrs = {
         "name": attr.string(
-            doc = "The name of the rule."
+            doc = "The name of the rule.",
         ),
         "file": attr.label(
             doc = "The label of the .bzl file defining the rule.",
